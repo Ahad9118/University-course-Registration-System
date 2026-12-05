@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%234f46e5'/%3E%3Cpath d='M24 11 7 19l17 8 17-8z' fill='%23fff'/%3E%3Cpath d='M14 24v7c0 3 4.5 6 10 6s10-3 10-6v-7l-10 4.8z' fill='%23c4b5fd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<aside>
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#fff"/><path d="M24 11 7 19l17 8 17-8z" fill="#4f46e5"/><path d="M14 24v7c0 3 4.5 6 10 6s10-3 10-6v-7l-10 4.8z" fill="#7c3aed"/><path d="M41 19v10" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><circle cx="41" cy="31" r="2.5" fill="#f59e0b"/></svg>
+<div><div class="name">Campus<span>Hub</span></div><div class="tag">Course Registration</div></div>
+</div>
+<nav>
+<a href="#dashboard" data-p="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+<a href="#students" data-p="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.3c2 .8 3.5 2.7 3.5 5.7"/></svg>Students</a>
+<a href="#instructors" data-p="instructors"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Instructors</a>
+<a href="#courses" data-p="courses"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8"/></svg>Courses</a>
+<a href="#registrations" data-p="registrations"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg>Registrations</a>
+<a href="#reports" data-p="reports"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+</nav>
+<div class="db"><i id="dot"></i><span id="dbt">Checking…</span></div>
+</aside>
+<main><h1 id="title"></h1><div id="view"></div></main>
+<dialog id="m"></dialog><div id="toast"></div>
+<script src="js/api.js"></script><script src="js/app.js"></script>
+</body></html>

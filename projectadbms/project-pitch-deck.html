@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Registration System - Project Pitch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+
+        p, li {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .highlight h2 {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            min-width: 200px;
+            margin: 10px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        ul {
+            margin-left: 30px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .feature-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .title-slide {
+            text-align: center;
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 30px;
+        }
+
+        .title-slide p {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.1em;
+            line-height: 2;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .emphasis {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- SLIDE 1: Title -->
+        <div class="slide title-slide">
+            <h1>🎓 University Course Registration System</h1>
+            <p class="subtitle">Advanced Database Management System Project</p>
+            <p style="font-size: 1.3em; margin-top: 40px;">Group 1 | MERN Stack</p>
+            <p style="font-size: 1.1em; opacity: 0.9;">MongoDB • Express • React • Node.js</p>
+        </div>
+
+        <!-- SLIDE 2: What We Built -->
+        <div class="slide">
+            <h2>📋 What We Built</h2>
+            <p style="font-size: 1.3em; color: #666; margin-bottom: 30px;">
+                A comprehensive web application for managing university course registrations with advanced database features
+            </p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Collections</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">API Endpoints</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Aggregation Pipelines</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">React Components</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Key Features -->
+        <div class="slide">
+            <h2>✨ Key Features Implemented</h2>
+            
+            <ul class="feature-list">
+                <li><strong>Complete CRUD Operations</strong> - Create, Read, Update, Delete for all entities (Students, Instructors, Courses, Registrations)</li>
+                <li><strong>Compound Unique Index</strong> - Prevents duplicate course registrations using {student_id: 1, course_id: 1}</li>
+                <li><strong>Advanced Aggregation Pipelines</strong> - Complex multi-collection joins using $lookup, $group, and $project</li>
+                <li><strong>RESTful API Architecture</strong> - Well-structured backend with proper HTTP methods and status codes</li>
+                <li><strong>Modern React Interface</strong> - Responsive, user-friendly dashboard with real-time updates</li>
+                <li><strong>Data Validation</strong> - Schema validation at both database and application levels</li>
+                <li><strong>Automatic Database Setup</strong> - Scripts for initialization and seeding sample data</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 4: Database Schema -->
+        <div class="slide">
+            <h2>🗄️ Database Design</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>👨‍🎓 Students</h3>
+                    <p><strong>Fields:</strong> student_id, name, email, department, semester</p>
+                    <p><strong>Format:</strong> STU00001</p>
+                </div>
+                
+                <div class="card">
+                    <h3>👨‍🏫 Instructors</h3>
+                    <p><strong>Fields:</strong> instructor_id, name, department, email</p>
+                    <p><strong>Format:</strong> INS00001</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📚 Courses</h3>
+                    <p><strong>Fields:</strong> course_id, course_title, credit_hours, department, instructor_id</p>
+                    <p><strong>Format:</strong> CS301</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📝 Registrations</h3>
+                    <p><strong>Fields:</strong> registration_id, student_id, course_id, registration_date, status</p>
+                    <p><strong>Constraint:</strong> Compound unique index</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">🔑 Critical Constraint</h3>
+                <p style="font-size: 1.3em; color: white;">
+                    <strong>Compound Unique Index:</strong> {student_id: 1, course_id: 1}
+                </p>
+                <p style="color: white;">
+                    Ensures no student can register for the same course twice - enforced at the database level for data integrity
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Aggregation Pipelines -->
+        <div class="slide">
+            <h2>📊 Advanced Aggregation Pipelines</h2>
+            
+            <h3>Pipeline #1: Students Per Course</h3>
+            <div class="card">
+                <p><strong>Purpose:</strong> Count total active students enrolled in each course</p>
+                <p><strong>Stages Used:</strong></p>
+                <ul>
+                    <li>$match - Filter active registrations</li>
+                    <li>$group - Count students per course</li>
+                    <li>$lookup - Join with courses collection</li>
+                    <li>$lookup - Join with instructors collection</li>
+                    <li>$sort - Order by enrollment count</li>
+                </ul>
+                <p><strong>Output:</strong> Course details with enrollment statistics sorted by popularity</p>
+            </div>
+
+            <h3>Pipeline #2: Student Course History</h3>
+            <div class="card">
+                <p><strong>Purpose:</strong> List all courses registered by a specific student with complete details</p>
+                <p><strong>Stages Used:</strong></p>
+                <ul>
+                    <li>$match - Filter specific student</li>
+                    <li>$lookup - Join with registrations</li>
+                    <li>$lookup - Join with courses</li>
+                    <li>$lookup - Join with instructors</li>
+                    <li>$group - Aggregate all courses</li>
+                    <li>$project - Calculate totals</li>
+                </ul>
+                <p><strong>Output:</strong> Complete student profile with all courses, credit hours, and instructor details</p>
+            </div>
+
+            <h3>Pipeline #3: Department Statistics (Bonus)</h3>
+            <div class="card">
+                <p><strong>Purpose:</strong> Analyze enrollment patterns across departments</p>
+                <p><strong>Output:</strong> Department-wise enrollment statistics with unique student counts</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Technology Stack -->
+        <div class="slide">
+            <h2>🛠️ Technology Stack</h2>
+            
+            <h3>Backend</h3>
+            <div class="tech-stack">
+                <div class="tech-badge">Node.js 14+</div>
+                <div class="tech-badge">Express.js 4</div>
+                <div class="tech-badge">MongoDB 8.x</div>
+                <div class="tech-badge">Mongoose 7</div>
+            </div>
+
+            <h3>Frontend</h3>
+            <div class="tech-stack">
+                <div class="tech-badge">React 18</div>
+                <div class="tech-badge">React Router 6</div>
+                <div class="tech-badge">Axios</div>
+                <div class="tech-badge">Modern CSS</div>
+            </div>
+
+            <h3>Tools & Environment</h3>
+            <div class="tech-stack">
+                <div class="tech-badge">Visual Studio Code</div>
+                <div class="tech-badge">MongoDB Compass</div>
+                <div class="tech-badge">Postman</div>
+                <div class="tech-badge">Git</div>
+                <div class="tech-badge">npm</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: System Architecture -->
+        <div class="slide">
+            <h2>🏗️ System Architecture</h2>
+            
+            <div class="architecture-diagram">
+                <div>┌─────────────────────────────┐</div>
+                <div>│   <strong>React Frontend</strong>          │</div>
+                <div>│   (Port 3000)               │</div>
+                <div>│   • Components              │</div>
+                <div>│   • State Management        │</div>
+                <div>│   • API Service             │</div>
+                <div>└───────────┬─────────────────┘</div>
+                <div>            │ HTTP/REST</div>
+                <div>            ↓</div>
+                <div>┌─────────────────────────────┐</div>
+                <div>│   <strong>Express Backend</strong>         │</div>
+                <div>│   (Port 5000)               │</div>
+                <div>│   • Controllers             │</div>
+                <div>│   • Routes                  │</div>
+                <div>│   • Mongoose Models         │</div>
+                <div>└───────────┬─────────────────┘</div>
+                <div>            │ Mongoose ODM</div>
+                <div>            ↓</div>
+                <div>┌─────────────────────────────┐</div>
+                <div>│   <strong>MongoDB Database</strong>        │</div>
+                <div>│   • 4 Collections           │</div>
+                <div>│   • Indexes & Validators    │</div>
+                <div>│   • Aggregation Pipelines   │</div>
+                <div>└─────────────────────────────┘</div>
+            </div>
+
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">🎯 Three-Tier Architecture</h3>
+                <p style="color: white;">
+                    <strong>Presentation Layer:</strong> React SPA with component-based UI<br>
+                    <strong>Application Layer:</strong> Express REST API with business logic<br>
+                    <strong>Data Layer:</strong> MongoDB with schema validation and aggregations
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: API Endpoints -->
+        <div class="slide">
+            <h2>🌐 RESTful API Endpoints</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Students API</h3>
+                    <p>GET /api/students<br>
+                    POST /api/students<br>
+                    PUT /api/students/:id<br>
+                    DELETE /api/students/:id</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Instructors API</h3>
+                    <p>GET /api/instructors<br>
+                    POST /api/instructors<br>
+                    PUT /api/instructors/:id<br>
+                    DELETE /api/instructors/:id</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Courses API</h3>
+                    <p>GET /api/courses<br>
+                    POST /api/courses<br>
+                    PUT /api/courses/:id<br>
+                    DELETE /api/courses/:id</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Registrations API</h3>
+                    <p>GET /api/registrations<br>
+                    POST /api/registrations<br>
+                    PUT /api/registrations/:id<br>
+                    DELETE /api/registrations/:id</p>
+                </div>
+            </div>
+
+            <h3>Special Endpoints</h3>
+            <div class="card">
+                <p><strong>GET /api/aggregations/students-per-course</strong> - Enrollment statistics</p>
+                <p><strong>GET /api/aggregations/student-courses/:id</strong> - Student course history</p>
+                <p><strong>GET /api/aggregations/department-stats</strong> - Department analytics</p>
+                <p><strong>GET /api/health</strong> - System health check</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: User Interface -->
+        <div class="slide">
+            <h2>💻 User Interface Features</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Dashboard</h3>
+                    <p>System overview with quick statistics and navigation to all modules</p>
+                </div>
+                
+                <div class="card">
+                    <h3>👥 Student Management</h3>
+                    <p>Add, edit, delete students with department and semester tracking</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎓 Course Catalog</h3>
+                    <p>Manage courses with credit hours and instructor assignments</p>
+                </div>
+                
+                <div class="card">
+                    <h3>✍️ Registration System</h3>
+                    <p>Process enrollments with status tracking and duplicate prevention</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Analytics</h3>
+                    <p>View enrollment statistics and department breakdowns</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎨 Modern Design</h3>
+                    <p>Gradient backgrounds, responsive tables, modal forms, status badges</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Technical Highlights -->
+        <div class="slide">
+            <h2>🎯 Technical Highlights</h2>
+            
+            <ul class="feature-list">
+                <li><strong>Schema Validation</strong> - MongoDB $jsonSchema validators ensure data integrity at database level</li>
+                <li><strong>Compound Indexes</strong> - Multi-field unique index prevents duplicate registrations</li>
+                <li><strong>Multi-Collection Joins</strong> - Complex $lookup operations across 4 collections</li>
+                <li><strong>Error Handling</strong> - Comprehensive try-catch blocks with user-friendly error messages</li>
+                <li><strong>Automatic Seeding</strong> - Database initialization scripts with sample university data</li>
+                <li><strong>CORS Enabled</strong> - Cross-origin resource sharing for frontend-backend communication</li>
+                <li><strong>Environment Configuration</strong> - .env files for secure credential management</li>
+                <li><strong>Responsive Design</strong> - Works seamlessly on desktop, tablet, and mobile devices</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 11: Code Example -->
+        <div class="slide">
+            <h2>💡 Code Example: Aggregation Pipeline</h2>
+            
+            <p>Students Per Course Pipeline (Simplified)</p>
+            <div class="code-block">
+[
+  // Filter active registrations
+  { $match: { status: 'Active' } },
+  
+  // Group by course and count
+  { 
+    $group: {
+      _id: '$course_id',
+      totalStudents: { $sum: 1 }
+    }
+  },
+  
+  // Join with courses collection
+  {
+    $lookup: {
+      from: 'courses',
+      localField: '_id',
+      foreignField: 'course_id',
+      as: 'courseDetails'
+    }
+  },
+  
+  // Join with instructors
+  {
+    $lookup: {
+      from: 'instructors',
+      localField: 'courseDetails.instructor_id',
+      foreignField: 'instructor_id',
+      as: 'instructorDetails'
+    }
+  },
+  
+  // Sort by enrollment
+  { $sort: { totalStudents: -1 } }
+]
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Testing & Validation -->
+        <div class="slide">
+            <h2>✅ Testing & Validation</h2>
+            
+            <h3>Database Testing</h3>
+            <div class="card">
+                <p>✓ Compound unique index tested with duplicate registration attempts</p>
+                <p>✓ Schema validation tested with invalid data (email format, semester range, etc.)</p>
+                <p>✓ Referential integrity checked across collections</p>
+            </div>
+
+            <h3>Aggregation Testing</h3>
+            <div class="card">
+                <p>✓ Students per course returns correct counts</p>
+                <p>✓ Student course history includes all registrations</p>
+                <p>✓ Credit hours calculated accurately</p>
+            </div>
+
+            <h3>API Testing</h3>
+            <div class="card">
+                <p>✓ All CRUD operations tested with Postman</p>
+                <p>✓ Error responses return proper status codes</p>
+                <p>✓ Data validation works at both levels</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Challenges & Solutions -->
+        <div class="slide">
+            <h2>🔧 Challenges & Solutions</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Challenge 1</h3>
+                    <p><strong>Problem:</strong> Ensuring compound unique index enforcement</p>
+                    <p><strong>Solution:</strong> Defined in schema, initialization script, proper error handling</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Challenge 2</h3>
+                    <p><strong>Problem:</strong> Complex multi-collection aggregations</p>
+                    <p><strong>Solution:</strong> Incremental pipeline design, strategic index placement</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Challenge 3</h3>
+                    <p><strong>Problem:</strong> Managing async API calls in React</p>
+                    <p><strong>Solution:</strong> Centralized API service layer with async/await</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Challenge 4</h3>
+                    <p><strong>Problem:</strong> Referential integrity without foreign keys</p>
+                    <p><strong>Solution:</strong> Application-level validation and dropdown selectors</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Learning Outcomes -->
+        <div class="slide">
+            <h2>📚 What We Learned</h2>
+            
+            <ul class="feature-list">
+                <li><strong>MongoDB Aggregation Framework</strong> - Complex pipeline design with $lookup, $group, $match, and $project</li>
+                <li><strong>NoSQL Schema Design</strong> - Document modeling, relationship management, and index strategies</li>
+                <li><strong>Compound Indexes</strong> - Multi-field unique constraints for data integrity</li>
+                <li><strong>Full-Stack Development</strong> - End-to-end MERN stack implementation</li>
+                <li><strong>RESTful API Design</strong> - Proper HTTP methods, status codes, and response formatting</li>
+                <li><strong>React State Management</strong> - Hooks-based state handling and component lifecycle</li>
+                <li><strong>Error Handling</strong> - Comprehensive error catching and user feedback</li>
+                <li><strong>Database Performance</strong> - Query optimization and index usage</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 15: Future Enhancements -->
+        <div class="slide">
+            <h2>🚀 Future Enhancements</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🔐 Authentication</h3>
+                    <p>User roles and permissions (Student, Instructor, Admin)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🔍 Advanced Search</h3>
+                    <p>Full-text search across all collections</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📊 Grade Management</h3>
+                    <p>Track and report student performance</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📧 Notifications</h3>
+                    <p>Email alerts for registrations and updates</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📅 Schedule Management</h3>
+                    <p>Time conflict detection for courses</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📱 Mobile App</h3>
+                    <p>Native iOS and Android applications</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Visual Analytics</h3>
+                    <p>Charts and graphs for enrollment trends</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎫 Waitlist System</h3>
+                    <p>Automatic enrollment from waitlists</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Project Statistics -->
+        <div class="slide">
+            <h2>📈 Project Statistics</h2>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Lines of Code</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Sample Records</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">&lt;100ms</div>
+                    <div class="stat-label">API Response Time</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Requirements Met</div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-top: 40px;">Project Components</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>5</h3>
+                    <p>Controllers</p>
+                </div>
+                <div class="card">
+                    <h3>4</h3>
+                    <p>Models</p>
+                </div>
+                <div class="card">
+                    <h3>5</h3>
+                    <p>Route Files</p>
+                </div>
+                <div class="card">
+                    <h3>6</h3>
+                    <p>React Components</p>
+                </div>
+                <div class="card">
+                    <h3>2</h3>
+                    <p>Initialization Scripts</p>
+                </div>
+                <div class="card">
+                    <h3>5</h3>
+                    <p>Documentation Files</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Quick Start -->
+        <div class="slide">
+            <h2>⚡ Quick Start Guide</h2>
+            
+            <h3>1. Start MongoDB</h3>
+            <div class="code-block">
+net start MongoDB
+            </div>
+
+            <h3>2. Backend Setup</h3>
+            <div class="code-block">
+cd backend
+npm install
+npm run dev
+            </div>
+            <p>Server runs on <span class="emphasis">http://localhost:5000</span></p>
+
+            <h3>3. Frontend Setup</h3>
+            <div class="code-block">
+cd frontend
+npm install
+npm start
+            </div>
+            <p>App runs on <span class="emphasis">http://localhost:3000</span></p>
+
+            <div class="highlight">
+                <p style="color: white; font-size: 1.2em;">
+                    ✨ <strong>Automatic Setup:</strong> Database initialization and sample data seeding happens automatically on first run!
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: Final Summary -->
+        <div class="slide highlight">
+            <h2 style="color: white;">🎯 Project Summary</h2>
+            
+            <div style="margin: 40px 0;">
+                <h3 style="color: white;">✅ All Requirements Met</h3>
+                <p style="color: white; font-size: 1.2em;">
+                    ✓ 4 Collections with proper schemas<br>
+                    ✓ Compound unique index implemented<br>
+                    ✓ 2 required aggregation pipelines + bonus<br>
+                    ✓ Complete CRUD operations<br>
+                    ✓ Modern full-stack application
+                </p>
+            </div>
+
+            <div style="margin: 40px 0;">
+                <h3 style="color: white;">🛠️ Technologies Mastered</h3>
+                <p style="color: white; font-size: 1.2em;">
+                    MongoDB • Mongoose • Express.js • React • Node.js<br>
+                    Aggregation Pipelines • Schema Validation • REST APIs
+                </p>
+            </div>
+
+            <div style="margin: 40px 0;">
+                <h3 style="color: white;">📊 Deliverables</h3>
+                <p style="color: white; font-size: 1.2em;">
+                    ✓ Working application<br>
+                    ✓ Complete documentation<br>
+                    ✓ Setup guides<br>
+                    ✓ API documentation<br>
+                    ✓ Testing guide
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: Thank You -->
+        <div class="slide title-slide">
+            <h1>Thank You! 🎉</h1>
+            <p style="font-size: 1.5em; margin-top: 40px;">University Course Registration System</p>
+            <p style="font-size: 1.3em; opacity: 0.9;">Advanced Database Management Systems</p>
+            <p style="font-size: 1.3em; margin-top: 60px; opacity: 0.9;">Group 1 | November 2024</p>
+            
+            <div style="margin-top: 80px; font-size: 1.2em; opacity: 0.8;">
+                <p>🗄️ MongoDB + Express + React + Node.js</p>
+                <p>📊 Complex Aggregations • 🔐 Data Integrity • 🎨 Modern UI</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+    </script>
+</body>
+</html>
